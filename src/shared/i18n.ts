@@ -20,18 +20,24 @@ declare module 'i18next' {
   }
 }
 
-void i18n.init({
-  lng: 'en',
-  fallbackLng: 'en',
-  resources: {
-    en: { translation: en }
-  },
-  interpolation: { escapeValue: false },
-  returnNull: false
-})
+export const initI18n = (): void => {
+  if (i18n.isInitialized || i18n.isInitializing) return
+  void i18n.init({
+    lng: 'en',
+    fallbackLng: 'en',
+    resources: {
+      en: { translation: en }
+    },
+    interpolation: { escapeValue: false },
+    returnNull: false
+  })
+}
 
 export const setLocale = (locale: string): void => {
-  void i18n.changeLanguage(resolveLanguage(locale))
+  initI18n()
+  const language = resolveLanguage(locale)
+  if (i18n.resolvedLanguage === language || i18n.language === language) return
+  void i18n.changeLanguage(language)
 }
 
 export const t = (key: MessageKey, values?: Record<string, string>): string => {

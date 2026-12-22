@@ -5,8 +5,9 @@ import { beginRecording, cancelAllRecordings, cancelRecording, finishRecording, 
 import { createPlatform } from './platform'
 import { readSettings, writeSettings } from './settings'
 import type { AppSettings } from '../shared/api'
-import { setLocale, t } from '../shared/i18n'
+import { initI18n, setLocale, t } from '../shared/i18n'
 
+initI18n()
 app.setName(t('appName'))
 
 const platform = createPlatform()

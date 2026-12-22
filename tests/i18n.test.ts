@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { setLocale, t } from '../src/shared/i18n'
+import { initI18n, setLocale, t } from '../src/shared/i18n'
+
+initI18n()
 
 describe('i18n', () => {
   it('returns English copy and interpolates values', () => {

@@ -5,7 +5,7 @@ import { AudioPanel } from './components/audio-panel'
 import { QualityPanel } from './components/quality-panel'
 import { SourcePanel } from './components/source-panel'
 import { Stage } from './components/stage'
-import { setLocale } from '../../shared/i18n'
+import { setLocale, t as translate } from '../../shared/i18n'
 import { usePreviewCapture } from './session/use-preview-capture'
 import { useRecordingSession } from './session/use-recording-session'
 
@@ -49,8 +49,8 @@ export const App = () => {
   useEffect(() => {
     setLocale(locale)
     document.documentElement.lang = locale
-    document.title = t('appName')
-  }, [locale, t])
+    document.title = translate('appName')
+  }, [locale])
 
   if (!preview.settings || !preview.info) {
     return (
