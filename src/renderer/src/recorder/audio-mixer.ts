@@ -159,8 +159,3 @@ const readLevel = (analyser: AnalyserNode | undefined): number => {
   for (const sample of data) sum += sample * sample
   return Math.min(1, Math.sqrt(sum / data.length) * 3)
 }
-
-export const listMicrophones = async (): Promise<MediaDeviceInfo[]> => {
-  const devices = await navigator.mediaDevices.enumerateDevices()
-  return devices.filter((device) => device.kind === 'audioinput')
-}

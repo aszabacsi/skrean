@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import type { AppSettings } from '../../../shared/api'
 import { t } from '../../../shared/i18n'
-import { AudioMixer, listMicrophones } from '../recorder/audio-mixer'
+import { AudioMixer } from '../recorder/audio-mixer'
+import { useMicrophones } from './use-microphones'
 import { useSessionBootstrap } from './use-session-bootstrap'
 
 const micPatch = (patch: Partial<AppSettings>): boolean => {
@@ -14,7 +15,7 @@ export const usePreviewCapture = () => {
   const endSourceRef = useRef<() => Promise<void>>(() => Promise.resolve())
   const [mixer] = useState(() => new AudioMixer())
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [microphones, setMicrophones] = useState<MediaDeviceInfo[]>([])
+  const { microphones, refreshMicrophones } = useMicrophones()
   const [previewReady, setPreviewReady] = useState(false)
   const [warning, setWarning] = useState<string | null>(null)
   const [savedPath, setSavedPath] = useState<string | null>(null)
@@ -30,10 +31,6 @@ export const usePreviewCapture = () => {
     setPreviewReady(false)
     void mixer.setDesktopTrack(null)
   }, [mixer])
-
-  const refreshMicrophones = useCallback(async () => {
-    setMicrophones(await listMicrophones())
-  }, [])
 
   const syncMicrophone = useCallback(
     async (next: AppSettings) => {
@@ -130,16 +127,6 @@ export const usePreviewCapture = () => {
     },
     [attachStream, info, settings]
   )
-
-  useEffect(() => {
-    const refresh = () => {
-      void refreshMicrophones()
-    }
-    navigator.mediaDevices.addEventListener('devicechange', refresh)
-    return () => {
-      navigator.mediaDevices.removeEventListener('devicechange', refresh)
-    }
-  }, [refreshMicrophones])
 
   return {
     previewRef,
