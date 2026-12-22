@@ -1,4 +1,5 @@
 import { SwitchButton, SwitchField } from 'react-aria-components'
+import { useTranslation } from 'react-i18next'
 import type { AppInfo, AppSettings } from '../../../shared/api'
 import type { AudioMixer } from '../recorder/audio-mixer'
 import { FieldSelect } from './field-select'
@@ -15,19 +16,20 @@ interface AudioPanelProps {
   persist: (patch: Partial<AppSettings>) => Promise<AppSettings>
 }
 
-export function AudioPanel(props: AudioPanelProps) {
+export const AudioPanel = (props: AudioPanelProps) => {
+  const { t } = useTranslation()
   const { settings, info, mixer } = props
   const micOptions = [
-    { id: 'default', label: 'System default' },
+    { id: 'default', label: t('systemDefault') },
     ...props.microphones.map((device) => ({
       id: device.deviceId,
-      label: device.label || 'Microphone'
+      label: device.label || t('microphone')
     }))
   ]
 
   return (
     <section>
-      <h2>Audio</h2>
+      <h2>{t('audio')}</h2>
       <SwitchField
         isSelected={settings.desktopEnabled}
         isDisabled={props.recording || info.desktopAudio !== 'loopback'}
@@ -38,14 +40,12 @@ export function AudioPanel(props: AudioPanelProps) {
       >
         <SwitchButton>
           <span className="indicator" />
-          Desktop audio
+          {t('desktopAudio')}
         </SwitchButton>
       </SwitchField>
-      {info.desktopAudio !== 'loopback' && (
-        <p className="hint">Desktop audio needs a PulseAudio or PipeWire session.</p>
-      )}
+      {info.desktopAudio !== 'loopback' && <p className="hint">{t('desktopAudioUnsupported')}</p>}
       <VolumeSlider
-        label="Desktop volume"
+        label={t('desktopVolume')}
         value={settings.desktopVolume}
         disabled={!settings.desktopEnabled}
         onChange={(desktopVolume) => {
@@ -53,7 +53,7 @@ export function AudioPanel(props: AudioPanelProps) {
           void props.persist({ desktopVolume })
         }}
       />
-      <LevelMeter label="Desktop audio level" value={props.levels.desktop} />
+      <LevelMeter label={t('desktopAudioLevel')} value={props.levels.desktop} />
 
       <SwitchField
         isSelected={settings.micEnabled}
@@ -65,11 +65,11 @@ export function AudioPanel(props: AudioPanelProps) {
       >
         <SwitchButton>
           <span className="indicator" />
-          Microphone
+          {t('microphone')}
         </SwitchButton>
       </SwitchField>
       <FieldSelect
-        label="Microphone"
+        label={t('microphone')}
         value={settings.micDeviceId || 'default'}
         disabled={!settings.micEnabled || props.recording}
         options={micOptions}
@@ -78,7 +78,7 @@ export function AudioPanel(props: AudioPanelProps) {
         }}
       />
       <VolumeSlider
-        label="Microphone volume"
+        label={t('microphoneVolume')}
         value={settings.micVolume}
         disabled={!settings.micEnabled}
         onChange={(micVolume) => {
@@ -86,7 +86,7 @@ export function AudioPanel(props: AudioPanelProps) {
           void props.persist({ micVolume })
         }}
       />
-      <LevelMeter label="Microphone level" value={props.levels.mic} />
+      <LevelMeter label={t('microphoneLevel')} value={props.levels.mic} />
       <SwitchField
         isSelected={settings.echoCancellation}
         isDisabled={props.recording}
@@ -96,12 +96,10 @@ export function AudioPanel(props: AudioPanelProps) {
       >
         <SwitchButton>
           <span className="indicator" />
-          Echo cancellation
+          {t('echoCancellation')}
         </SwitchButton>
       </SwitchField>
-      <p className="hint">
-        Leave this off when you use headphones. Turn it on if the microphone can hear the speakers.
-      </p>
+      <p className="hint">{t('echoCancellationHint')}</p>
     </section>
   )
 }

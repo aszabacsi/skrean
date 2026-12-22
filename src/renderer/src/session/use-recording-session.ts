@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import type { AppInfo, AppSettings } from '../../../shared/api'
+import { t } from '../../../shared/i18n'
 import type { AudioMixer } from '../recorder/audio-mixer'
 import { ScreenRecorder } from '../recorder/recorder'
 import { useVerifyRecording } from './use-verify-recording'
 
-export function useRecordingSession(input: {
+export const useRecordingSession = (input: {
   mixer: AudioMixer
   settings: AppSettings | null
   info: AppInfo | null
@@ -17,7 +18,7 @@ export function useRecordingSession(input: {
   setWarning: (message: string | null) => void
   setSavedPath: (path: string | null) => void
   setStatus: (status: string) => void
-}) {
+}) => {
   const recorderRef = useRef<ScreenRecorder | null>(null)
   const startedAt = useRef(0)
   const accumulated = useRef(0)
@@ -37,7 +38,7 @@ export function useRecordingSession(input: {
     setPaused(false)
     if (path) {
       setSavedPath(path)
-      setStatus('Recording saved')
+      setStatus(t('recordingSaved'))
     }
     setBusy(false)
   }, [setBusy, setSavedPath, setStatus])
@@ -46,7 +47,7 @@ export function useRecordingSession(input: {
     endSourceRef.current = async () => {
       const recorder = recorderRef.current
       if (!recorder || recorder.state === 'idle') return
-      const path = await recorder.stop('The shared screen or window was closed')
+      const path = await recorder.stop(t('sharedSourceClosed'))
       setRecording(false)
       setPaused(false)
       if (path) setSavedPath(path)
@@ -77,10 +78,10 @@ export function useRecordingSession(input: {
       setElapsed(0)
       setRecording(true)
       setPaused(false)
-      setStatus('Recording')
+      setStatus(t('recording'))
     } catch (error) {
       recorderRef.current = null
-      setWarning(error instanceof Error ? error.message : 'Could not start recording')
+      setWarning(error instanceof Error ? error.message : t('couldNotStartRecording'))
     } finally {
       setBusy(false)
     }
@@ -93,13 +94,13 @@ export function useRecordingSession(input: {
       recorder.resume()
       startedAt.current = performance.now()
       setPaused(false)
-      setStatus('Recording')
+      setStatus(t('recording'))
       return
     }
     recorder.pause()
     accumulated.current += performance.now() - startedAt.current
     setPaused(true)
-    setStatus('Paused')
+    setStatus(t('paused'))
   }, [paused, setStatus])
 
   useEffect(() => {

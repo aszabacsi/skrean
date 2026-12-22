@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AppSettings } from '../../../shared/api'
+import { t } from '../../../shared/i18n'
 import { AudioMixer, listMicrophones } from '../recorder/audio-mixer'
 import { useSessionBootstrap } from './use-session-bootstrap'
 
-function micPatch(patch: Partial<AppSettings>): boolean {
+const micPatch = (patch: Partial<AppSettings>): boolean => {
   return 'micEnabled' in patch || 'micDeviceId' in patch || 'echoCancellation' in patch
 }
 
-export function usePreviewCapture() {
+export const usePreviewCapture = () => {
   const previewRef = useRef<HTMLVideoElement>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const endSourceRef = useRef<() => Promise<void>>(() => Promise.resolve())
@@ -17,7 +18,7 @@ export function usePreviewCapture() {
   const [previewReady, setPreviewReady] = useState(false)
   const [warning, setWarning] = useState<string | null>(null)
   const [savedPath, setSavedPath] = useState<string | null>(null)
-  const [status, setStatus] = useState('Choose what to record')
+  const [status, setStatus] = useState(t('chooseWhatToRecord'))
   const [busy, setBusy] = useState(false)
 
   const stopPreview = useCallback(() => {
@@ -43,15 +44,15 @@ export function usePreviewCapture() {
       try {
         const stream = await mixer.setMicrophone(next.micDeviceId, next.echoCancellation)
         const track = stream.getAudioTracks().at(0)
-        if (!track) throw new Error('The selected microphone did not provide audio')
+        if (!track) throw new Error(t('microphoneNoAudio'))
         track.addEventListener('ended', () => {
-          setWarning('The microphone was disconnected. Recording continues without it.')
+          setWarning(t('microphoneDisconnected'))
           mixer.stopMicrophone()
         })
         await refreshMicrophones()
       } catch (error) {
         mixer.stopMicrophone()
-        setWarning(error instanceof Error ? error.message : 'Could not open the microphone')
+        setWarning(error instanceof Error ? error.message : t('couldNotOpenMicrophone'))
       }
     },
     [mixer, refreshMicrophones]
@@ -75,12 +76,12 @@ export function usePreviewCapture() {
       stopPreview()
       streamRef.current = stream
       const video = stream.getVideoTracks().at(0)
-      if (!video) throw new Error('No video source was shared')
+      if (!video) throw new Error(t('noVideoSource'))
       video.addEventListener('ended', () => {
         void (async () => {
           await endSourceRef.current()
           stopPreview()
-          setStatus('Sharing stopped')
+          setStatus(t('sharingStopped'))
         })()
       })
       const preview = previewRef.current
@@ -90,9 +91,9 @@ export function usePreviewCapture() {
       }
       const desktopTrack = stream.getAudioTracks().at(0) ?? null
       if (desktopTrack) await mixer.setDesktopTrack(desktopTrack)
-      else if (session.settings?.desktopEnabled) setWarning('Desktop audio was not available for this source.')
+      else if (session.settings?.desktopEnabled) setWarning(t('desktopAudioUnavailable'))
       setPreviewReady(true)
-      setStatus(video.label || 'Source ready')
+      setStatus(video.label || t('sourceReady'))
     },
     [mixer, session.settings?.desktopEnabled, stopPreview]
   )
@@ -121,8 +122,8 @@ export function usePreviewCapture() {
         await attachStream(stream)
       } catch (error) {
         const name = error instanceof DOMException ? error.name : ''
-        if (name === 'AbortError' || name === 'NotAllowedError') setStatus('Source selection cancelled')
-        else setWarning(error instanceof Error ? error.message : 'Could not start capture')
+        if (name === 'AbortError' || name === 'NotAllowedError') setStatus(t('sourceSelectionCancelled'))
+        else setWarning(error instanceof Error ? error.message : t('couldNotStartCapture'))
       } finally {
         setBusy(false)
       }

@@ -5,7 +5,7 @@ import type { QualityPreset } from '../../../shared/api'
 
 let registered = false
 
-export async function detectCapabilities(width: number, height: number, fps: number): Promise<CodecCapabilities> {
+export const detectCapabilities = async (width: number, height: number, fps: number): Promise<CodecCapabilities> => {
   const [avc, vp9, opus, aacNative] = await Promise.all([
     canEncodeVideo('avc', { width, height, frameRate: fps }),
     canEncodeVideo('vp9', { width, height, frameRate: fps }),
@@ -26,11 +26,11 @@ export async function detectCapabilities(width: number, height: number, fps: num
   }
 }
 
-export async function selectProfile(
+export const selectProfile = async (
   preset: QualityPreset,
   width: number,
   height: number,
   fps: number
-): Promise<RecordingProfile> {
+): Promise<RecordingProfile> => {
   return chooseProfile(await detectCapabilities(width, height, fps), preset, width, height, fps)
 }

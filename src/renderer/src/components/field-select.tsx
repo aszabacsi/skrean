@@ -8,7 +8,7 @@ interface FieldSelectProps {
   onChange: (value: string) => void
 }
 
-export function FieldSelect({ label, value, disabled, options, onChange }: FieldSelectProps) {
+export const FieldSelect = ({ label, value, disabled, options, onChange }: FieldSelectProps) => {
   return (
     <Select
       className="react-aria-Select field"

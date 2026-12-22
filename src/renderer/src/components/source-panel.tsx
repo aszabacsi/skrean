@@ -1,4 +1,5 @@
 import { Button } from 'react-aria-components'
+import { useTranslation } from 'react-i18next'
 import type { CaptureSource } from '../../../shared/api'
 
 interface SourcePanelProps {
@@ -12,21 +13,22 @@ interface SourcePanelProps {
   onRefresh: () => void
 }
 
-export function SourcePanel(props: SourcePanelProps) {
+export const SourcePanel = (props: SourcePanelProps) => {
+  const { t } = useTranslation()
   const locked = props.busy || props.recording
   return (
     <section>
-      <h2>Source</h2>
+      <h2>{t('source')}</h2>
       {props.usesSystemPicker ? (
         <>
-          <p className="hint">Wayland lets the system dialog choose a display or an application window.</p>
+          <p className="hint">{t('waylandHint')}</p>
           <Button
             isDisabled={locked}
             onPress={() => {
               props.onChoose(null)
             }}
           >
-            Choose screen or window
+            {t('chooseScreenOrWindow')}
           </Button>
         </>
       ) : (
@@ -47,7 +49,7 @@ export function SourcePanel(props: SourcePanelProps) {
             </Button>
           ))}
           <Button isDisabled={locked} onPress={props.onRefresh}>
-            Refresh sources
+            {t('refreshSources')}
           </Button>
         </div>
       )}

@@ -1,12 +1,12 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import type { AppInfo, AppSettings, CaptureSource, RecorderApi, RecordingHandle } from '../shared/api'
 
-async function invoke<T>(channel: string, payload?: unknown): Promise<T> {
+const invoke = async <T>(channel: string, payload?: unknown): Promise<T> => {
   const result: unknown = await ipcRenderer.invoke(channel, payload)
   return result as T
 }
 
-async function invokeVoid(channel: string, payload?: unknown): Promise<void> {
+const invokeVoid = async (channel: string, payload?: unknown): Promise<void> => {
   await ipcRenderer.invoke(channel, payload)
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { AppInfo, AppSettings } from '../../../shared/api'
 
-export function useVerifyRecording(input: {
+export const useVerifyRecording = (input: {
   info: AppInfo | null
   settings: AppSettings | null
   previewReady: boolean
@@ -10,7 +10,7 @@ export function useVerifyRecording(input: {
   chooseSource: (sourceId: string | null) => Promise<void>
   startRecording: () => Promise<void>
   stopRecording: () => Promise<void>
-}): void {
+}): void => {
   const phase = useRef<'idle' | 'choosing' | 'recording' | 'done'>('idle')
   const { info, settings, previewReady, recording, busy, chooseSource, startRecording, stopRecording } = input
 

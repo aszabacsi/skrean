@@ -3,7 +3,7 @@ import { findDesktopSource, listDesktopSources } from './sources'
 
 // Untested on macOS. System audio needs the Screen Recording permission, and on
 // macOS 14.2+ the NSAudioCaptureUsageDescription key in a packaged app.
-export function createMacPlatform(): CapturePlatform {
+export const createMacPlatform = (): CapturePlatform => {
   return {
     usesSystemPicker: false,
     desktopAudio: () => 'loopback',

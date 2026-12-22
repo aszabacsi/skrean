@@ -1,3 +1,5 @@
+import { t } from './i18n'
+
 export type RecorderState = 'idle' | 'recording' | 'paused' | 'stopping'
 
 export type RecorderEvent = 'start' | 'pause' | 'resume' | 'stop' | 'stopped' | 'fail'
@@ -9,14 +11,14 @@ const transitions: Record<RecorderState, Partial<Record<RecorderEvent, RecorderS
   stopping: { stopped: 'idle', fail: 'idle' }
 }
 
-export function transition(state: RecorderState, event: RecorderEvent): RecorderState {
+export const transition = (state: RecorderState, event: RecorderEvent): RecorderState => {
   const next = transitions[state][event]
   if (!next) {
-    throw new Error(`Cannot ${event} while ${state}`)
+    throw new Error(t('cannotTransition', { event, state }))
   }
   return next
 }
 
-export function canStart(state: RecorderState): boolean {
+export const canStart = (state: RecorderState): boolean => {
   return state === 'idle'
 }

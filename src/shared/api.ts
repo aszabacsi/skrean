@@ -25,6 +25,7 @@ export interface AppSettings {
 
 export interface AppInfo {
   platform: string
+  locale: string
   usesSystemPicker: boolean
   desktopAudio: DesktopAudioMode
   videosPath: string

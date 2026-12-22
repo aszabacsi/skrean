@@ -1,4 +1,5 @@
 import type { QualityPreset } from './api'
+import { t } from './i18n'
 
 export interface CodecCapabilities {
   avc: boolean
@@ -16,7 +17,7 @@ export interface RecordingProfile {
   audioBitrate: number
 }
 
-export function videoBitrate(preset: QualityPreset, width: number, height: number, fps: number): number {
+export const videoBitrate = (preset: QualityPreset, width: number, height: number, fps: number): number => {
   const pixels = Math.max(1, width * height)
   const reference = 1920 * 1080
   const scale = Math.max(0.5, pixels / reference)
@@ -25,13 +26,13 @@ export function videoBitrate(preset: QualityPreset, width: number, height: numbe
   return Math.round(base * scale * fpsScale)
 }
 
-export function chooseProfile(
+export const chooseProfile = (
   capabilities: CodecCapabilities,
   preset: QualityPreset,
   width: number,
   height: number,
   fps: number
-): RecordingProfile {
+): RecordingProfile => {
   const bitrate = videoBitrate(preset, width, height, fps)
   if (capabilities.avc && capabilities.aac) {
     return {
@@ -53,10 +54,10 @@ export function chooseProfile(
       audioBitrate: 128_000
     }
   }
-  throw new Error('No supported recording format is available on this system')
+  throw new Error(t('noSupportedFormat'))
 }
 
-export function evenSize(value: number): number {
+export const evenSize = (value: number): number => {
   const rounded = Math.max(2, Math.floor(value))
   return rounded % 2 === 0 ? rounded : rounded - 1
 }

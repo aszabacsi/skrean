@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { AppInfo, AppSettings, CaptureSource } from '../../../shared/api'
+import { setLocale } from '../../../shared/i18n'
 import { AudioMixer } from '../recorder/audio-mixer'
 
-export function useSessionBootstrap(
+export const useSessionBootstrap = (
   mixer: AudioMixer,
   stopPreview: () => void,
   onSettings: (settings: AppSettings) => void
-) {
+) => {
   const [info, setInfo] = useState<AppInfo | null>(null)
   const [settings, setSettings] = useState<AppSettings | null>(null)
   const [sources, setSources] = useState<CaptureSource[]>([])
@@ -29,6 +30,7 @@ export function useSessionBootstrap(
   useEffect(() => {
     void (async () => {
       const [nextInfo, nextSettings] = await Promise.all([window.recorder.getInfo(), window.recorder.getSettings()])
+      setLocale(nextInfo.locale)
       setInfo(nextInfo)
       setSettings(nextSettings)
       mixer.setDesktopEnabled(nextSettings.desktopEnabled)

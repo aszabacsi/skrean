@@ -5,7 +5,7 @@ interface LevelMeterProps {
   value: number
 }
 
-export function LevelMeter({ label, value }: LevelMeterProps) {
+export const LevelMeter = ({ label, value }: LevelMeterProps) => {
   return (
     <Meter className="react-aria-Meter level" aria-label={label} value={value} minValue={0} maxValue={1}>
       {({ percentage }) => (

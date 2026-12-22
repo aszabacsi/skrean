@@ -2,7 +2,7 @@ import type { CapturePlatform, CaptureSelection, GrantedStreams } from './types'
 import { findDesktopSource, listDesktopSources } from './sources'
 
 // Untested on Windows. Uses the standard Electron capture and WASAPI loopback path.
-export function createWindowsPlatform(): CapturePlatform {
+export const createWindowsPlatform = (): CapturePlatform => {
   return {
     usesSystemPicker: false,
     desktopAudio: () => 'loopback',

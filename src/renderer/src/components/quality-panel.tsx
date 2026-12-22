@@ -1,4 +1,5 @@
 import { Button } from 'react-aria-components'
+import { useTranslation } from 'react-i18next'
 import type { AppSettings } from '../../../shared/api'
 import { parseFps, parseQuality } from '../session/quality'
 import { FieldSelect } from './field-select'
@@ -9,36 +10,37 @@ interface QualityPanelProps {
   persist: (patch: Partial<AppSettings>) => Promise<AppSettings>
 }
 
-export function QualityPanel(props: QualityPanelProps) {
+export const QualityPanel = (props: QualityPanelProps) => {
+  const { t } = useTranslation()
   return (
     <section>
-      <h2>Quality</h2>
+      <h2>{t('quality')}</h2>
       <FieldSelect
-        label="Frame rate"
+        label={t('frameRate')}
         value={String(props.settings.fps)}
         disabled={props.recording}
         options={[
-          { id: '30', label: '30 fps' },
-          { id: '60', label: '60 fps' }
+          { id: '30', label: t('fps30') },
+          { id: '60', label: t('fps60') }
         ]}
         onChange={(value) => {
           void props.persist({ fps: parseFps(value) })
         }}
       />
       <FieldSelect
-        label="Bitrate"
+        label={t('bitrate')}
         value={props.settings.quality}
         disabled={props.recording}
         options={[
-          { id: 'balanced', label: 'Balanced' },
-          { id: 'high', label: 'High' },
-          { id: 'very-high', label: 'Very high' }
+          { id: 'balanced', label: t('balanced') },
+          { id: 'high', label: t('high') },
+          { id: 'very-high', label: t('veryHigh') }
         ]}
         onChange={(value) => {
           void props.persist({ quality: parseQuality(value) })
         }}
       />
-      <p className="hint">Saved to {props.settings.outputDir}</p>
+      <p className="hint">{t('savedTo', { path: props.settings.outputDir })}</p>
       <Button
         isDisabled={props.recording}
         onPress={() => {
@@ -47,7 +49,7 @@ export function QualityPanel(props: QualityPanelProps) {
           })
         }}
       >
-        Change folder
+        {t('changeFolder')}
       </Button>
     </section>
   )

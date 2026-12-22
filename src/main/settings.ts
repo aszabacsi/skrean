@@ -15,21 +15,21 @@ const defaults = (): AppSettings => ({
   echoCancellation: false
 })
 
-function settingsPath(): string {
+const settingsPath = (): string => {
   return join(app.getPath('userData'), 'settings.json')
 }
 
-function clampVolume(value: number): number {
+const clampVolume = (value: number): number => {
   if (!Number.isFinite(value)) return 1
   return Math.min(2, Math.max(0, value))
 }
 
-function asRecord(value: unknown): Record<string, unknown> | null {
+const asRecord = (value: unknown): Record<string, unknown> | null => {
   if (!value || typeof value !== 'object') return null
   return value as Record<string, unknown>
 }
 
-export function readSettings(): AppSettings {
+export const readSettings = (): AppSettings => {
   const base = defaults()
   try {
     const parsed = asRecord(JSON.parse(readFileSync(settingsPath(), 'utf8')))
@@ -51,7 +51,7 @@ export function readSettings(): AppSettings {
   }
 }
 
-export function writeSettings(patch: Partial<AppSettings>): AppSettings {
+export const writeSettings = (patch: Partial<AppSettings>): AppSettings => {
   const next = { ...readSettings(), ...patch }
   next.desktopVolume = clampVolume(next.desktopVolume)
   next.micVolume = clampVolume(next.micVolume)

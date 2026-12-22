@@ -7,7 +7,7 @@ interface VolumeSliderProps {
   onChange: (value: number) => void
 }
 
-export function VolumeSlider({ label, value, disabled, onChange }: VolumeSliderProps) {
+export const VolumeSlider = ({ label, value, disabled, onChange }: VolumeSliderProps) => {
   return (
     <Slider<number>
       className="react-aria-Slider volume"

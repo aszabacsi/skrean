@@ -5,18 +5,20 @@ import { beginRecording, cancelAllRecordings, cancelRecording, finishRecording, 
 import { createPlatform } from './platform'
 import { readSettings, writeSettings } from './settings'
 import type { AppSettings } from '../shared/api'
+import { setLocale, t } from '../shared/i18n'
 
-app.setName('Screen Recorder')
+app.setName(t('appName'))
 
 const platform = createPlatform()
 
-function createWindow(): void {
+const createWindow = (): void => {
   const window = new BrowserWindow({
     width: 1180,
     height: 780,
     minWidth: 960,
     minHeight: 680,
     backgroundColor: '#242424',
+    title: t('appName'),
     autoHideMenuBar: true,
     webPreferences: {
       preload: join(import.meta.dirname, '../preload/index.cjs'),
@@ -33,9 +35,10 @@ function createWindow(): void {
   }
 }
 
-function registerIpc(): void {
+const registerIpc = (): void => {
   ipcMain.handle('app:info', () => ({
     platform: process.platform,
+    locale: app.getLocale(),
     usesSystemPicker: platform.usesSystemPicker,
     desktopAudio: platform.desktopAudio(),
     videosPath: app.getPath('videos'),
@@ -65,7 +68,7 @@ function registerIpc(): void {
   ipcMain.handle('recording:reveal', (_event, path: string) => {
     const settings = readSettings()
     if (typeof path !== 'string' || !path.startsWith(settings.outputDir)) {
-      throw new Error('Refusing to reveal a file outside the recordings folder')
+      throw new Error(t('revealOutsideFolder'))
     }
     shell.showItemInFolder(path)
   })
@@ -85,6 +88,8 @@ function registerIpc(): void {
 }
 
 void app.whenReady().then(() => {
+  setLocale(app.getLocale())
+  app.setName(t('appName'))
   installCaptureHandler(platform)
   registerIpc()
   createWindow()

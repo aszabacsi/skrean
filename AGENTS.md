@@ -10,6 +10,14 @@ Name source and test files in kebab-case, for example `audio-panel.tsx` and `fil
 
 Keep every source file at or under 200 lines.
 
+## Functions
+
+Use const functions instead of the function keyword, for example `const formatElapsed = (ms: number): string =>`.
+
+## Text
+
+Put user-facing text in i18n catalogs and read it with `t()`. Keep source strings in English.
+
 ## UI
 
 Build renderer controls with React Aria Components from `react-aria-components`.

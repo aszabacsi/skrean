@@ -13,6 +13,25 @@ export default tseslint.config(
   ...tseslint.configs.strictTypeChecked,
   ...tseslint.configs.stylisticTypeChecked,
   {
+    files: ['**/*.{ts,tsx,js,mjs,cjs}'],
+    rules: {
+      'func-style': ['error', 'expression', { allowArrowFunctions: true }],
+      'prefer-arrow-callback': 'error',
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'FunctionDeclaration',
+          message: 'Use a const arrow function instead of the function keyword.'
+        },
+        {
+          selector:
+            'FunctionExpression:not(MethodDefinition > FunctionExpression):not(Property[method=true] > FunctionExpression)',
+          message: 'Use an arrow function instead of the function keyword.'
+        }
+      ]
+    }
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
       parserOptions: {

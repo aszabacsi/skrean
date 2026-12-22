@@ -5,7 +5,7 @@ const roots = ['src', 'tests']
 const kebab = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+)+$/
 const failures = []
 
-function walk(dir) {
+const walk = (dir) => {
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry)
     if (statSync(path).isDirectory()) {

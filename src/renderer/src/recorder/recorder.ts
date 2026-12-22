@@ -11,6 +11,7 @@ import {
 import { evenSize } from '../../../shared/codecs'
 import { transition, type RecorderState } from '../../../shared/recorder-state'
 import type { QualityPreset } from '../../../shared/api'
+import { t } from '../../../shared/i18n'
 import { selectProfile } from './codecs'
 
 export interface RecorderHooks {
@@ -18,13 +19,13 @@ export interface RecorderHooks {
   onStopped: (reason: string) => void
 }
 
-function asVideoTrack(track: MediaStreamTrack): MediaStreamVideoTrack {
-  if (track.kind !== 'video') throw new Error('Expected a video track')
+const asVideoTrack = (track: MediaStreamTrack): MediaStreamVideoTrack => {
+  if (track.kind !== 'video') throw new Error(t('expectedVideoTrack'))
   return track as MediaStreamVideoTrack
 }
 
-function asAudioTrack(track: MediaStreamTrack): MediaStreamAudioTrack {
-  if (track.kind !== 'audio') throw new Error('Expected an audio track')
+const asAudioTrack = (track: MediaStreamTrack): MediaStreamAudioTrack => {
+  if (track.kind !== 'audio') throw new Error(t('expectedAudioTrack'))
   return track as MediaStreamAudioTrack
 }
 
@@ -88,14 +89,14 @@ export class ScreenRecorder {
         output.addAudioTrack(audioSource)
         this.audioSource = audioSource
         void audioSource.errorPromise.catch((error: unknown) => {
-          this.hooks.onWarning(error instanceof Error ? error.message : 'Audio encoding failed')
-          void this.stop('Audio encoding failed')
+          this.hooks.onWarning(error instanceof Error ? error.message : t('audioEncodingFailed'))
+          void this.stop(t('audioEncodingFailed'))
         })
       }
 
       void videoSource.errorPromise.catch((error: unknown) => {
-        this.hooks.onWarning(error instanceof Error ? error.message : 'Video encoding failed')
-        void this.stop('Video encoding failed')
+        this.hooks.onWarning(error instanceof Error ? error.message : t('videoEncodingFailed'))
+        void this.stop(t('videoEncodingFailed'))
       })
 
       await output.start()
@@ -122,7 +123,7 @@ export class ScreenRecorder {
     this.audioSource?.resume()
   }
 
-  async stop(reason = 'Recording saved'): Promise<string | null> {
+  async stop(reason = t('recordingSaved')): Promise<string | null> {
     if (this.stopping) return this.stopping
     if (this.state === 'idle') return null
     if (this.state !== 'stopping') this.state = transition(this.state, 'stop')
@@ -150,7 +151,7 @@ export class ScreenRecorder {
       if (sessionId) await window.recorder.cancelRecording(sessionId).catch(() => undefined)
       this.state = 'idle'
       this.stopping = null
-      const message = error instanceof Error ? error.message : 'Could not finish the recording'
+      const message = error instanceof Error ? error.message : t('couldNotFinishRecording')
       this.hooks.onWarning(message)
       this.hooks.onStopped(message)
       return null

@@ -3,17 +3,17 @@ import { join } from 'node:path'
 import type { CapturePlatform, CaptureSelection, GrantedStreams } from './types'
 import { findDesktopSource, listDesktopSources } from './sources'
 
-function isWayland(): boolean {
+const isWayland = (): boolean => {
   return process.env.XDG_SESSION_TYPE === 'wayland' || Boolean(process.env.WAYLAND_DISPLAY)
 }
 
-function pulseAvailable(): boolean {
+const pulseAvailable = (): boolean => {
   if (process.env.PULSE_SERVER) return true
   const runtime = process.env.XDG_RUNTIME_DIR
   return Boolean(runtime && existsSync(join(runtime, 'pulse', 'native')))
 }
 
-export function createLinuxPlatform(): CapturePlatform {
+export const createLinuxPlatform = (): CapturePlatform => {
   const wayland = isWayland()
 
   return {

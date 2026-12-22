@@ -30,8 +30,10 @@
   },
   "dependencies": {
     "@mediabunny/aac-encoder": "1.66.8",
+    "i18next": "27.2.16",
     "mediabunny": "1.66.8",
-    "react-aria-components": "1.23.0"
+    "react-aria-components": "1.23.0",
+    "react-i18next": "18.0.4"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",

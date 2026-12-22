@@ -3,14 +3,14 @@ import type { CapturePlatform, CaptureSelection } from './platform/types'
 
 let pending: CaptureSelection | null = null
 
-export function prepareCapture(selection: CaptureSelection): void {
+export const prepareCapture = (selection: CaptureSelection): void => {
   pending = selection
 }
 
-async function grantSelection(
+const grantSelection = async (
   platform: CapturePlatform,
   callback: (streams: { video?: { id: string; name: string }; audio?: 'loopback' }) => void
-): Promise<void> {
+): Promise<void> => {
   const selection = pending
   pending = null
   if (!selection) {
@@ -31,7 +31,7 @@ async function grantSelection(
   }
 }
 
-export function installCaptureHandler(platform: CapturePlatform): void {
+export const installCaptureHandler = (platform: CapturePlatform): void => {
   session.defaultSession.setPermissionRequestHandler((_contents, permission, callback) => {
     callback(permission === 'media' || permission === 'display-capture')
   })

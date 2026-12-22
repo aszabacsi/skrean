@@ -1,3 +1,5 @@
+import { t } from '../../../shared/i18n'
+
 export interface MixerLevels {
   desktop: number
   mic: number
@@ -56,7 +58,7 @@ export class AudioMixer {
       stream.getTracks().forEach((item) => {
         item.stop()
       })
-      throw new Error('The selected microphone did not provide audio')
+      throw new Error(t('microphoneNoAudio'))
     }
     this.mic = this.attach(track, stream)
     this.applyGains()
@@ -117,7 +119,7 @@ export class AudioMixer {
   private attach(track: MediaStreamTrack, stream = new MediaStream([track])): SourceNodes {
     const context = this.context
     const destination = this.destination
-    if (!context || !destination) throw new Error('Audio mixer is not ready')
+    if (!context || !destination) throw new Error(t('audioMixerNotReady'))
     const source = context.createMediaStreamSource(new MediaStream([track]))
     const gain = context.createGain()
     const analyser = context.createAnalyser()
@@ -149,7 +151,7 @@ export class AudioMixer {
   }
 }
 
-function readLevel(analyser: AnalyserNode | undefined): number {
+const readLevel = (analyser: AnalyserNode | undefined): number => {
   if (!analyser) return 0
   const data = new Float32Array(analyser.fftSize)
   analyser.getFloatTimeDomainData(data)
@@ -158,7 +160,7 @@ function readLevel(analyser: AnalyserNode | undefined): number {
   return Math.min(1, Math.sqrt(sum / data.length) * 3)
 }
 
-export async function listMicrophones(): Promise<MediaDeviceInfo[]> {
+export const listMicrophones = async (): Promise<MediaDeviceInfo[]> => {
   const devices = await navigator.mediaDevices.enumerateDevices()
   return devices.filter((device) => device.kind === 'audioinput')
 }
