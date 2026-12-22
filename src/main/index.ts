@@ -20,7 +20,7 @@ const createWindow = (): void => {
     height: 780,
     minWidth: 960,
     minHeight: 680,
-    backgroundColor: '#242424',
+    backgroundColor: process.platform === 'linux' ? '#1e1e1e' : '#242424',
     title: t('appName'),
     autoHideMenuBar: true,
     frame: process.platform !== 'linux',
