@@ -1,7 +1,9 @@
 import type { RefObject } from 'react'
 import { Button } from 'react-aria-components'
 import { useTranslation } from 'react-i18next'
+import type { CaptureSource } from '../../../shared/api'
 import { formatElapsed } from '../format-elapsed'
+import { PreviewEmpty } from './preview-empty'
 
 interface StageProps {
   previewRef: RefObject<HTMLVideoElement | null>
@@ -12,6 +14,11 @@ interface StageProps {
   busy: boolean
   elapsed: number
   status: string
+  usesSystemPicker: boolean
+  sources: CaptureSource[]
+  selectedId: string | null
+  onChoose: (sourceId: string | null) => void
+  onRefresh: () => void
   onStart: () => void
   onTogglePause: () => void
   onStop: () => void
@@ -26,6 +33,11 @@ export const Stage = ({
   busy,
   elapsed,
   status,
+  usesSystemPicker,
+  sources,
+  selectedId,
+  onChoose,
+  onRefresh,
   onStart,
   onTogglePause,
   onStop
@@ -45,7 +57,16 @@ export const Stage = ({
 
       <div className="preview">
         <video ref={previewRef} muted playsInline />
-        {!previewReady && <p>{t('previewHint')}</p>}
+        {!previewReady && (
+          <PreviewEmpty
+            usesSystemPicker={usesSystemPicker}
+            sources={sources}
+            selectedId={selectedId}
+            busy={busy || recording}
+            onChoose={onChoose}
+            onRefresh={onRefresh}
+          />
+        )}
       </div>
 
       <footer className="transport">

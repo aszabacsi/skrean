@@ -33,6 +33,10 @@
   background: #000000;
 }
 
+[data-platform='darwin'] .preview .preview-empty-title {
+  color: #f5f5f7;
+}
+
 [data-platform='darwin'] .panel {
   background: #1c1c1e;
   border-left: 1px solid #3a3a3c;

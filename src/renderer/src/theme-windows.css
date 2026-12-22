@@ -33,6 +33,10 @@
   background: #1c1c1c;
 }
 
+[data-platform='win32'] .preview .preview-empty-title {
+  color: #ffffff;
+}
+
 [data-platform='win32'] .panel {
   background: #202020;
   border-left: 1px solid #3f3f3f;

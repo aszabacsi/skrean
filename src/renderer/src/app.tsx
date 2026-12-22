@@ -81,6 +81,15 @@ export const App = () => {
           busy={preview.busy}
           elapsed={recording.elapsed}
           status={preview.status}
+          usesSystemPicker={preview.info.usesSystemPicker}
+          sources={preview.sources}
+          selectedId={preview.selectedId}
+          onChoose={(sourceId) => {
+            void preview.chooseSource(sourceId)
+          }}
+          onRefresh={() => {
+            void preview.refreshSources()
+          }}
           onStart={() => {
             void recording.startRecording()
           }}
