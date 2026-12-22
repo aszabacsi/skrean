@@ -38,6 +38,20 @@
   border-left: 1px solid #3d3d3d;
 }
 
+[data-platform='linux'] .panel-group {
+  background: #2a2a2a;
+}
+
+[data-platform='linux'] .panel-group > * + * {
+  border-top-color: #3d3d3d;
+}
+
+[data-platform='linux'] .panel-section h2,
+[data-platform='linux'] .meter-label,
+[data-platform='linux'] .panel-footer {
+  color: #c0bfbc;
+}
+
 [data-platform='linux'] .react-aria-Button {
   background: #303030;
   color: #ffffff;

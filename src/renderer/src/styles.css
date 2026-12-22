@@ -8,7 +8,7 @@ body {
 
 .shell {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(0, 1fr) 360px;
   min-height: 100vh;
 }
 
@@ -47,7 +47,6 @@ h1 {
 
 h2 {
   font-size: 15px;
-  margin-bottom: 10px;
 }
 
 .badge {
@@ -74,7 +73,7 @@ h2 {
 .status,
 .warning,
 .saved {
-  margin: 8px 0 0;
+  margin: 0;
   font-size: 13px;
 }
 
@@ -123,6 +122,10 @@ h2 {
   gap: 6px;
   width: 100%;
 }
+
+.react-aria-Meter.level {
+  grid-template-columns: 1fr;
+}
 .react-aria-Select.field {
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -170,10 +173,15 @@ h2 {
 .meter-fill {
   height: 100%;
 }
+.react-aria-SwitchField {
+  display: block;
+}
+
 .react-aria-SwitchButton {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 4px 0;
 }
 .react-aria-SwitchButton .indicator {
   flex: none;

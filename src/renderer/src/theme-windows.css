@@ -34,8 +34,22 @@
 }
 
 [data-platform='win32'] .panel {
-  background: #2c2c2c;
+  background: #202020;
   border-left: 1px solid #3f3f3f;
+}
+
+[data-platform='win32'] .panel-group {
+  background: #2c2c2c;
+}
+
+[data-platform='win32'] .panel-group > * + * {
+  border-top-color: #3f3f3f;
+}
+
+[data-platform='win32'] .panel-section h2,
+[data-platform='win32'] .meter-label,
+[data-platform='win32'] .panel-footer {
+  color: #c8c8c8;
 }
 
 [data-platform='win32'] .react-aria-Button {

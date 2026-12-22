@@ -34,8 +34,22 @@
 }
 
 [data-platform='darwin'] .panel {
-  background: #2c2c2e;
+  background: #1c1c1e;
   border-left: 1px solid #3a3a3c;
+}
+
+[data-platform='darwin'] .panel-group {
+  background: #2c2c2e;
+}
+
+[data-platform='darwin'] .panel-group > * + * {
+  border-top-color: #3a3a3c;
+}
+
+[data-platform='darwin'] .panel-section h2,
+[data-platform='darwin'] .meter-label,
+[data-platform='darwin'] .panel-footer {
+  color: #a1a1a6;
 }
 
 [data-platform='darwin'] .react-aria-Button {

@@ -1,7 +1,9 @@
 import { useEffect, useMemo } from 'react'
-import { Button, I18nProvider } from 'react-aria-components'
+import { I18nProvider } from 'react-aria-components'
 import { useTranslation } from 'react-i18next'
-import { AudioPanel } from './components/audio-panel'
+import { DesktopAudioPanel } from './components/desktop-audio-panel'
+import { MicrophonePanel } from './components/microphone-panel'
+import { OutputPanel } from './components/output-panel'
 import { QualityPanel } from './components/quality-panel'
 import { SourcePanel } from './components/source-panel'
 import { Stage } from './components/stage'
@@ -84,6 +86,11 @@ export const App = () => {
         />
 
         <aside className="panel">
+          {preview.warning && (
+            <div className="panel-status">
+              <p className="warning">{preview.warning}</p>
+            </div>
+          )}
           <SourcePanel
             usesSystemPicker={preview.info.usesSystemPicker}
             previewReady={preview.previewReady}
@@ -98,29 +105,24 @@ export const App = () => {
               void preview.refreshSources()
             }}
           />
-          <AudioPanel
+          <DesktopAudioPanel
             settings={preview.settings}
             info={preview.info}
             mixer={preview.mixer}
+            level={recording.levels.desktop}
+            recording={recording.recording}
+            persist={preview.persist}
+          />
+          <MicrophonePanel
+            settings={preview.settings}
+            mixer={preview.mixer}
             microphones={preview.microphones}
-            levels={recording.levels}
+            level={recording.levels.mic}
             recording={recording.recording}
             persist={preview.persist}
           />
           <QualityPanel settings={preview.settings} recording={recording.recording} persist={preview.persist} />
-          {preview.warning && <p className="warning">{preview.warning}</p>}
-          {preview.savedPath && (
-            <p className="saved">
-              {t('savedPath', { path: preview.savedPath })}{' '}
-              <Button
-                onPress={() => {
-                  void window.recorder.revealFile(preview.savedPath ?? '')
-                }}
-              >
-                {t('showInFolder')}
-              </Button>
-            </p>
-          )}
+          <OutputPanel settings={preview.settings} recording={recording.recording} persist={preview.persist} />
         </aside>
       </main>
     </I18nProvider>
