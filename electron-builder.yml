@@ -1,0 +1,15 @@
+appId: com.screenrecorder.app
+productName: Screen Recorder
+directories:
+  output: release
+files:
+  - out/**
+  - package.json
+linux:
+  category: AudioVideo
+  syncDesktopName: true
+  target:
+    - rpm
+    - AppImage
+  maintainer: screen-recorder
+  synopsis: Record a display or window with desktop audio and microphone

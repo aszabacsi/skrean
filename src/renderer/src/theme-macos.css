@@ -1,0 +1,140 @@
+[data-platform='darwin'] {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  background: #1c1c1e;
+  color: #f5f5f7;
+}
+
+[data-platform='darwin'] .eyebrow,
+[data-platform='darwin'] .hint,
+[data-platform='darwin'] .status,
+[data-platform='darwin'] .preview p {
+  color: #a1a1a6;
+}
+
+[data-platform='darwin'] .badge {
+  border: 1px solid #3a3a3c;
+  background: #2c2c2e;
+}
+
+[data-platform='darwin'] .badge.live {
+  border-color: #ff453a;
+  color: #ffb4ae;
+}
+
+[data-platform='darwin'] .preview {
+  background: #000000;
+  border: 1px solid #3a3a3c;
+  border-radius: 10px;
+}
+
+[data-platform='darwin'] .preview video,
+[data-platform='darwin'] .source img {
+  background: #000000;
+}
+
+[data-platform='darwin'] .panel {
+  background: #2c2c2e;
+  border-left: 1px solid #3a3a3c;
+}
+
+[data-platform='darwin'] .react-aria-Button {
+  background: #3a3a3c;
+  color: #f5f5f7;
+  border: 0;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+[data-platform='darwin'] .react-aria-Button[data-hovered] {
+  background: #48484a;
+}
+
+[data-platform='darwin'] .react-aria-Button[data-pressed] {
+  background: #2c2c2e;
+}
+
+[data-platform='darwin'] .react-aria-Button[data-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+[data-platform='darwin'] .react-aria-Button[data-focus-visible] {
+  outline: 3px solid rgba(10, 132, 255, 0.55);
+  outline-offset: 1px;
+}
+
+[data-platform='darwin'] .react-aria-Button.record {
+  background: #ff453a;
+}
+
+[data-platform='darwin'] .react-aria-Button.stop {
+  background: #f5f5f7;
+  color: #1c1c1e;
+}
+
+[data-platform='darwin'] .react-aria-Button.source.selected,
+[data-platform='darwin'] .react-aria-ListBoxItem[data-selected] {
+  background: #0a84ff;
+}
+
+[data-platform='darwin'] .react-aria-SwitchButton .indicator {
+  width: 36px;
+  height: 22px;
+  border-radius: 999px;
+  background: #3a3a3c;
+  position: relative;
+}
+
+[data-platform='darwin'] .react-aria-SwitchButton .indicator::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+[data-platform='darwin'] .react-aria-SwitchButton[data-selected] .indicator {
+  background: #30d158;
+}
+
+[data-platform='darwin'] .react-aria-SwitchButton[data-selected] .indicator::before {
+  transform: translateX(14px);
+}
+
+[data-platform='darwin'] .react-aria-SliderTrack::before,
+[data-platform='darwin'] .meter-track {
+  background: #3a3a3c;
+}
+
+[data-platform='darwin'] .react-aria-SliderThumb,
+[data-platform='darwin'] .meter-fill {
+  background: #0a84ff;
+}
+
+[data-platform='darwin'] .react-aria-Popover,
+[data-platform='darwin'] .react-aria-ListBox {
+  background: #2c2c2e;
+  border: 1px solid #3a3a3c;
+  border-radius: 8px;
+}
+
+[data-platform='darwin'] .warning {
+  color: #ffb4ae;
+}
+
+[data-platform='darwin'] .saved {
+  color: #30d158;
+}
+
+@media (max-width: 980px) {
+  [data-platform='darwin'] .panel {
+    border-left: 0;
+    border-top: 1px solid #3a3a3c;
+  }
+}

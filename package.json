@@ -1,0 +1,63 @@
+{
+  "name": "screen-recorder",
+  "version": "0.1.0",
+  "description": "Cross-platform screen recorder with desktop audio and microphone",
+  "homepage": "https://localhost/screen-recorder",
+  "desktopName": "screen-recorder.desktop",
+  "main": "./out/main/index.js",
+  "author": "screen-recorder",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "preinstall": "node scripts/ensure-pnpm.mjs && pnpm audit",
+    "prepare": "lefthook install",
+    "dev": "electron-vite dev --watch",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "lint": "node scripts/check-kebab-case.mjs && eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "audit": "pnpm audit",
+    "dist": "pnpm build && electron-builder --linux rpm AppImage",
+    "verify": "electron-vite build && electron ./out/main/index.js --verify"
+  },
+  "dependencies": {
+    "@mediabunny/aac-encoder": "1.66.8",
+    "mediabunny": "1.66.8",
+    "react-aria-components": "1.23.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "@vitejs/plugin-react": "6.4.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1",
+    "electron-vite": "6.0.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "lefthook": "^2.3.3",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-eslint": "^8.76.0",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}

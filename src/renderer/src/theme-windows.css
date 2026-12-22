@@ -1,0 +1,143 @@
+[data-platform='win32'] {
+  color-scheme: dark;
+  font-family: 'Segoe UI Variable', 'Segoe UI', sans-serif;
+  background: #202020;
+  color: #ffffff;
+}
+
+[data-platform='win32'] .eyebrow,
+[data-platform='win32'] .hint,
+[data-platform='win32'] .status,
+[data-platform='win32'] .preview p {
+  color: #c8c8c8;
+}
+
+[data-platform='win32'] .badge {
+  border: 1px solid #3f3f3f;
+  background: #2c2c2c;
+}
+
+[data-platform='win32'] .badge.live {
+  border-color: #c42b1c;
+  color: #ffb4ab;
+}
+
+[data-platform='win32'] .preview {
+  background: #1c1c1c;
+  border: 1px solid #3f3f3f;
+  border-radius: 8px;
+}
+
+[data-platform='win32'] .preview video,
+[data-platform='win32'] .source img {
+  background: #1c1c1c;
+}
+
+[data-platform='win32'] .panel {
+  background: #2c2c2c;
+  border-left: 1px solid #3f3f3f;
+}
+
+[data-platform='win32'] .react-aria-Button {
+  background: #2c2c2c;
+  color: #ffffff;
+  border: 1px solid #3f3f3f;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+[data-platform='win32'] .react-aria-Button[data-hovered] {
+  background: #383838;
+}
+
+[data-platform='win32'] .react-aria-Button[data-pressed] {
+  background: #1c1c1c;
+}
+
+[data-platform='win32'] .react-aria-Button[data-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+[data-platform='win32'] .react-aria-Button[data-focus-visible] {
+  outline: 2px solid #60cdff;
+  outline-offset: 1px;
+}
+
+[data-platform='win32'] .react-aria-Button.record {
+  background: #c42b1c;
+  border-color: #c42b1c;
+}
+
+[data-platform='win32'] .react-aria-Button.stop {
+  background: #60cdff;
+  color: #003543;
+  border-color: #60cdff;
+}
+
+[data-platform='win32'] .react-aria-Button.source.selected,
+[data-platform='win32'] .react-aria-ListBoxItem[data-selected] {
+  border-color: #60cdff;
+  background: #0f3d4c;
+}
+
+[data-platform='win32'] .react-aria-SwitchButton .indicator {
+  width: 40px;
+  height: 20px;
+  border-radius: 999px;
+  background: #3f3f3f;
+  position: relative;
+}
+
+[data-platform='win32'] .react-aria-SwitchButton .indicator::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+[data-platform='win32'] .react-aria-SwitchButton[data-selected] .indicator {
+  background: #60cdff;
+}
+
+[data-platform='win32'] .react-aria-SwitchButton[data-selected] .indicator::before {
+  transform: translateX(20px);
+  background: #003543;
+}
+
+[data-platform='win32'] .react-aria-SliderTrack::before,
+[data-platform='win32'] .meter-track {
+  background: #3f3f3f;
+}
+
+[data-platform='win32'] .react-aria-SliderThumb,
+[data-platform='win32'] .meter-fill {
+  background: #60cdff;
+}
+
+[data-platform='win32'] .react-aria-Popover,
+[data-platform='win32'] .react-aria-ListBox {
+  background: #2c2c2c;
+  border: 1px solid #3f3f3f;
+  border-radius: 4px;
+}
+
+[data-platform='win32'] .warning {
+  color: #ffb4ab;
+}
+
+[data-platform='win32'] .saved {
+  color: #6ccb5f;
+}
+
+@media (max-width: 980px) {
+  [data-platform='win32'] .panel {
+    border-left: 0;
+    border-top: 1px solid #3f3f3f;
+  }
+}

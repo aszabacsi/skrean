@@ -1,0 +1,159 @@
+import {
+  MediaStreamAudioTrackSource,
+  MediaStreamVideoTrackSource,
+  Mp4OutputFormat,
+  Output,
+  Quality,
+  StreamTarget,
+  WebMOutputFormat,
+  type StreamTargetChunk
+} from 'mediabunny'
+import { evenSize } from '../../../shared/codecs'
+import { transition, type RecorderState } from '../../../shared/recorder-state'
+import type { QualityPreset } from '../../../shared/api'
+import { selectProfile } from './codecs'
+
+export interface RecorderHooks {
+  onWarning: (message: string) => void
+  onStopped: (reason: string) => void
+}
+
+function asVideoTrack(track: MediaStreamTrack): MediaStreamVideoTrack {
+  if (track.kind !== 'video') throw new Error('Expected a video track')
+  return track as MediaStreamVideoTrack
+}
+
+function asAudioTrack(track: MediaStreamTrack): MediaStreamAudioTrack {
+  if (track.kind !== 'audio') throw new Error('Expected an audio track')
+  return track as MediaStreamAudioTrack
+}
+
+export class ScreenRecorder {
+  state: RecorderState = 'idle'
+  private output: Output | null = null
+  private videoSource: MediaStreamVideoTrackSource | null = null
+  private audioSource: MediaStreamAudioTrackSource | null = null
+  private sessionId: string | null = null
+  private stopping: Promise<string | null> | null = null
+
+  constructor(private readonly hooks: RecorderHooks) {}
+
+  async start(options: {
+    videoTrack: MediaStreamTrack
+    audioTrack: MediaStreamTrack | null
+    fps: 30 | 60
+    quality: QualityPreset
+  }): Promise<void> {
+    this.state = transition(this.state, 'start')
+    try {
+      const settings = options.videoTrack.getSettings()
+      const width = evenSize(settings.width ?? 1280)
+      const height = evenSize(settings.height ?? 720)
+      const profile = await selectProfile(options.quality, width, height, options.fps)
+      const handle = await window.recorder.beginRecording(profile.extension)
+      this.sessionId = handle.id
+
+      const writable = new WritableStream<StreamTargetChunk>({
+        write: (chunk) => window.recorder.writeChunk(handle.id, chunk.position, chunk.data)
+      })
+
+      const format = profile.container === 'mp4' ? new Mp4OutputFormat({ fastStart: false }) : new WebMOutputFormat()
+
+      const output = new Output({
+        format,
+        target: new StreamTarget(writable, { chunked: true, chunkSize: 1024 * 1024 })
+      })
+
+      const videoSource = new MediaStreamVideoTrackSource(
+        asVideoTrack(options.videoTrack),
+        {
+          codec: profile.videoCodec,
+          quality: new Quality({ bitrate: profile.videoBitrate }),
+          keyFrameInterval: 2,
+          latencyMode: 'realtime',
+          sizeChangeBehavior: 'contain',
+          transform: { width, height }
+        },
+        { frameRate: options.fps }
+      )
+
+      output.addVideoTrack(videoSource, { frameRate: options.fps })
+      this.videoSource = videoSource
+
+      if (options.audioTrack) {
+        const audioSource = new MediaStreamAudioTrackSource(asAudioTrack(options.audioTrack), {
+          codec: profile.audioCodec,
+          quality: new Quality({ bitrate: profile.audioBitrate })
+        })
+        output.addAudioTrack(audioSource)
+        this.audioSource = audioSource
+        void audioSource.errorPromise.catch((error: unknown) => {
+          this.hooks.onWarning(error instanceof Error ? error.message : 'Audio encoding failed')
+          void this.stop('Audio encoding failed')
+        })
+      }
+
+      void videoSource.errorPromise.catch((error: unknown) => {
+        this.hooks.onWarning(error instanceof Error ? error.message : 'Video encoding failed')
+        void this.stop('Video encoding failed')
+      })
+
+      await output.start()
+      this.output = output
+    } catch (error) {
+      this.state = 'idle'
+      if (this.sessionId) {
+        await window.recorder.cancelRecording(this.sessionId).catch(() => undefined)
+        this.sessionId = null
+      }
+      throw error
+    }
+  }
+
+  pause(): void {
+    this.state = transition(this.state, 'pause')
+    this.videoSource?.pause()
+    this.audioSource?.pause()
+  }
+
+  resume(): void {
+    this.state = transition(this.state, 'resume')
+    this.videoSource?.resume()
+    this.audioSource?.resume()
+  }
+
+  async stop(reason = 'Recording saved'): Promise<string | null> {
+    if (this.stopping) return this.stopping
+    if (this.state === 'idle') return null
+    if (this.state !== 'stopping') this.state = transition(this.state, 'stop')
+
+    this.stopping = this.finish(reason)
+    return this.stopping
+  }
+
+  private async finish(reason: string): Promise<string | null> {
+    const output = this.output
+    const sessionId = this.sessionId
+    this.output = null
+    this.sessionId = null
+    this.videoSource = null
+    this.audioSource = null
+
+    try {
+      if (output?.state === 'started') await output.finalize()
+      const path = sessionId ? await window.recorder.finishRecording(sessionId) : null
+      this.state = transition(this.state, 'stopped')
+      this.stopping = null
+      this.hooks.onStopped(reason)
+      return path
+    } catch (error) {
+      if (sessionId) await window.recorder.cancelRecording(sessionId).catch(() => undefined)
+      this.state = 'idle'
+      this.stopping = null
+      const message = error instanceof Error ? error.message : 'Could not finish the recording'
+      this.hooks.onWarning(message)
+      this.hooks.onStopped(message)
+      return null
+    }
+  }
+}

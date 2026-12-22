@@ -1,0 +1,19 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: audit
+      run: pnpm audit
+    - name: kebab-case
+      run: node scripts/check-kebab-case.mjs
+    - name: lint-staged
+      run: pnpm exec lint-staged
+
+commit-msg:
+  jobs:
+    - name: conventional commits
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  jobs:
+    - name: test
+      run: pnpm test

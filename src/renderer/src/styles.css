@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  min-height: 100vh;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 16px;
+}
+
+.topbar,
+.transport,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.badge {
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.preview {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hint,
+.status,
+.warning,
+.saved {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.clock {
+  font-variant-numeric: tabular-nums;
+  font-size: 28px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.panel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  overflow: auto;
+}
+
+.sources {
+  display: grid;
+  gap: 8px;
+}
+
+.react-aria-Button.source {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+  text-align: left;
+  align-items: center;
+}
+
+.source img {
+  width: 96px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.react-aria-Select.field,
+.react-aria-Slider.volume,
+.react-aria-Meter.level {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+.react-aria-Select.field {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.react-aria-Select.field .react-aria-Button {
+  min-width: 140px;
+}
+.react-aria-Popover {
+  width: 220px;
+}
+.react-aria-ListBox {
+  outline: none;
+  max-height: 240px;
+  overflow: auto;
+}
+.react-aria-ListBoxItem {
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.react-aria-SliderTrack {
+  position: relative;
+  height: 24px;
+}
+.react-aria-SliderTrack::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 999px;
+}
+.react-aria-SliderThumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  top: 12px;
+}
+.meter-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.meter-fill {
+  height: 100%;
+}
+.react-aria-SwitchButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.react-aria-SwitchButton .indicator {
+  flex: none;
+}
+@media (max-width: 980px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+}
