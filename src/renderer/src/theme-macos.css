@@ -90,7 +90,9 @@
 }
 
 [data-platform='darwin'] .react-aria-Button.source.selected,
-[data-platform='darwin'] .react-aria-ListBoxItem[data-selected] {
+[data-platform='darwin'] .react-aria-ListBoxItem[data-selected],
+[data-platform='darwin'] .panel-group > .react-aria-Button.recent-video.latest,
+[data-platform='darwin'] .panel-group > .react-aria-Button.recent-video.latest[data-hovered] {
   background: #0a84ff;
 }
 

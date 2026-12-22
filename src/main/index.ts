@@ -2,6 +2,7 @@ import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron'
 import { join } from 'node:path'
 import { installCaptureHandler, prepareCapture } from './capture'
 import { beginRecording, cancelAllRecordings, cancelRecording, finishRecording, writeChunk } from './file-writer'
+import { assertInsideDirectory, listRecentRecordings } from './recent-recordings'
 import { createPlatform } from './platform'
 import { readSettings, writeSettings } from './settings'
 import { registerWindowControls } from './window-controls'
@@ -69,12 +70,19 @@ const registerIpc = (): void => {
   ipcMain.handle('recording:cancel', (_event, id: string) => cancelRecording(id))
 
   ipcMain.handle('recording:reveal', (_event, path: string) => {
-    const settings = readSettings()
-    if (typeof path !== 'string' || !path.startsWith(settings.outputDir)) {
-      throw new Error(t('revealOutsideFolder'))
-    }
+    if (typeof path !== 'string') throw new Error(t('revealOutsideFolder'))
+    assertInsideDirectory(readSettings().outputDir, path)
     shell.showItemInFolder(path)
   })
+
+  ipcMain.handle('recording:open', async (_event, path: string) => {
+    if (typeof path !== 'string') throw new Error(t('revealOutsideFolder'))
+    assertInsideDirectory(readSettings().outputDir, path)
+    const error = await shell.openPath(path)
+    if (error) throw new Error(error)
+  })
+
+  ipcMain.handle('recording:list-recent', () => listRecentRecordings(readSettings().outputDir))
 
   ipcMain.handle('settings:get', () => readSettings())
   ipcMain.handle('settings:update', (_event, patch: Partial<AppSettings>) => writeSettings(patch))

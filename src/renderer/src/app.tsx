@@ -6,6 +6,7 @@ import { MicrophonePanel } from './components/microphone-panel'
 import { OutputPanel } from './components/output-panel'
 import { AdvancedPanel } from './components/advanced-panel'
 import { QualityPanel } from './components/quality-panel'
+import { RecentPanel } from './components/recent-panel'
 import { SourcePanel } from './components/source-panel'
 import { Stage } from './components/stage'
 import { WindowTitlebar } from './components/window-titlebar'
@@ -128,6 +129,7 @@ export const App = () => {
           <QualityPanel settings={preview.settings} recording={recording.recording} persist={preview.persist} />
           <AdvancedPanel settings={preview.settings} recording={recording.recording} persist={preview.persist} />
           <OutputPanel settings={preview.settings} recording={recording.recording} persist={preview.persist} />
+          <RecentPanel outputDir={preview.settings.outputDir} savedPath={preview.savedPath} />
         </aside>
       </main>
     </I18nProvider>

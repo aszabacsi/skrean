@@ -53,6 +53,14 @@ export interface RecordingHandle {
   finalPath: string
 }
 
+export interface RecentRecording {
+  path: string
+  name: string
+  modifiedAt: number
+  size: number
+  thumbnailDataUrl: string
+}
+
 export interface RecorderApi {
   getInfo: () => Promise<AppInfo>
   listSources: () => Promise<CaptureSource[]>
@@ -62,6 +70,8 @@ export interface RecorderApi {
   finishRecording: (id: string) => Promise<string>
   cancelRecording: (id: string) => Promise<void>
   revealFile: (path: string) => Promise<void>
+  openRecording: (path: string) => Promise<void>
+  listRecentRecordings: () => Promise<RecentRecording[]>
   getSettings: () => Promise<AppSettings>
   updateSettings: (patch: Partial<AppSettings>) => Promise<AppSettings>
   chooseOutputDir: () => Promise<string | null>

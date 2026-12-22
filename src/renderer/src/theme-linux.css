@@ -90,7 +90,9 @@
 }
 
 [data-platform='linux'] .react-aria-Button.source.selected,
-[data-platform='linux'] .react-aria-ListBoxItem[data-selected] {
+[data-platform='linux'] .react-aria-ListBoxItem[data-selected],
+[data-platform='linux'] .panel-group > .react-aria-Button.recent-video.latest,
+[data-platform='linux'] .panel-group > .react-aria-Button.recent-video.latest[data-hovered] {
   border-color: #3584e4;
   background: #1c3d5a;
 }

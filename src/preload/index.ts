@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import type { AppInfo, AppSettings, CaptureSource, RecorderApi, RecordingHandle } from '../shared/api'
+import type { AppInfo, AppSettings, CaptureSource, RecentRecording, RecorderApi, RecordingHandle } from '../shared/api'
 
 const invoke = async <T>(channel: string, payload?: unknown): Promise<T> => {
   const result: unknown = await ipcRenderer.invoke(channel, payload)
@@ -19,6 +19,8 @@ const api: RecorderApi = {
   finishRecording: (id) => invoke<string>('recording:finish', id),
   cancelRecording: (id) => invokeVoid('recording:cancel', id),
   revealFile: (path) => invokeVoid('recording:reveal', path),
+  openRecording: (path) => invokeVoid('recording:open', path),
+  listRecentRecordings: () => invoke<RecentRecording[]>('recording:list-recent'),
   getSettings: () => invoke<AppSettings>('settings:get'),
   updateSettings: (patch: Partial<AppSettings>) => invoke<AppSettings>('settings:update', patch),
   chooseOutputDir: () => invoke<string | null>('dialog:output-dir'),

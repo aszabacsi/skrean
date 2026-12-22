@@ -91,7 +91,9 @@
 }
 
 [data-platform='win32'] .react-aria-Button.source.selected,
-[data-platform='win32'] .react-aria-ListBoxItem[data-selected] {
+[data-platform='win32'] .react-aria-ListBoxItem[data-selected],
+[data-platform='win32'] .panel-group > .react-aria-Button.recent-video.latest,
+[data-platform='win32'] .panel-group > .react-aria-Button.recent-video.latest[data-hovered] {
   border-color: #60cdff;
   background: #0f3d4c;
 }
