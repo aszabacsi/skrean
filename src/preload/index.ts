@@ -21,7 +21,11 @@ const api: RecorderApi = {
   revealFile: (path) => invokeVoid('recording:reveal', path),
   getSettings: () => invoke<AppSettings>('settings:get'),
   updateSettings: (patch: Partial<AppSettings>) => invoke<AppSettings>('settings:update', patch),
-  chooseOutputDir: () => invoke<string | null>('dialog:output-dir')
+  chooseOutputDir: () => invoke<string | null>('dialog:output-dir'),
+  minimizeWindow: () => invokeVoid('window:minimize'),
+  toggleMaximizeWindow: () => invoke<boolean>('window:toggle-maximize'),
+  closeWindow: () => invokeVoid('window:close'),
+  isWindowMaximized: () => invoke<boolean>('window:is-maximized')
 }
 
 contextBridge.exposeInMainWorld('recorder', api)

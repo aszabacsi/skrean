@@ -65,4 +65,8 @@ export interface RecorderApi {
   getSettings: () => Promise<AppSettings>
   updateSettings: (patch: Partial<AppSettings>) => Promise<AppSettings>
   chooseOutputDir: () => Promise<string | null>
+  minimizeWindow: () => Promise<void>
+  toggleMaximizeWindow: () => Promise<boolean>
+  closeWindow: () => Promise<void>
+  isWindowMaximized: () => Promise<boolean>
 }

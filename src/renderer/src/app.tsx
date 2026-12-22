@@ -8,6 +8,7 @@ import { AdvancedPanel } from './components/advanced-panel'
 import { QualityPanel } from './components/quality-panel'
 import { SourcePanel } from './components/source-panel'
 import { Stage } from './components/stage'
+import { WindowTitlebar } from './components/window-titlebar'
 import { setLocale, t as translate } from '../../shared/i18n'
 import { usePreviewCapture } from './session/use-preview-capture'
 import { useRecordingSession } from './session/use-recording-session'
@@ -59,6 +60,7 @@ export const App = () => {
     return (
       <I18nProvider locale={locale}>
         <main className="shell" data-platform={platform}>
+          <WindowTitlebar platform={platform} />
           {t('loading')}
         </main>
       </I18nProvider>
@@ -68,6 +70,7 @@ export const App = () => {
   return (
     <I18nProvider locale={locale}>
       <main className="shell" data-platform={platform}>
+        <WindowTitlebar platform={platform} />
         <Stage
           previewRef={preview.previewRef}
           sourceLabel={sourceLabel}

@@ -4,6 +4,7 @@ import { installCaptureHandler, prepareCapture } from './capture'
 import { beginRecording, cancelAllRecordings, cancelRecording, finishRecording, writeChunk } from './file-writer'
 import { createPlatform } from './platform'
 import { readSettings, writeSettings } from './settings'
+import { registerWindowControls } from './window-controls'
 import type { AppSettings } from '../shared/api'
 import { initI18n, setLocale, t } from '../shared/i18n'
 
@@ -21,6 +22,7 @@ const createWindow = (): void => {
     backgroundColor: '#242424',
     title: t('appName'),
     autoHideMenuBar: true,
+    frame: process.platform !== 'linux',
     webPreferences: {
       preload: join(import.meta.dirname, '../preload/index.cjs'),
       sandbox: true,
@@ -93,6 +95,7 @@ void app.whenReady().then(() => {
   app.setName(t('appName'))
   installCaptureHandler(platform)
   registerIpc()
+  registerWindowControls()
   createWindow()
 
   app.on('activate', () => {
