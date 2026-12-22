@@ -41,7 +41,7 @@ export const beginRecording = async (
   outputDir: string,
   extension: string
 ): Promise<{ id: string; finalPath: string }> => {
-  if (extension !== 'mp4' && extension !== 'webm') {
+  if (extension !== 'mp4' && extension !== 'webm' && extension !== 'mkv') {
     throw new Error(t('unsupportedRecordingFormat'))
   }
   await mkdir(outputDir, { recursive: true })

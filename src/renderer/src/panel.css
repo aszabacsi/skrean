@@ -119,3 +119,20 @@ body,
   flex-direction: column;
   gap: 8px;
 }
+
+.advanced-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.advanced-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 16px;
+}
+
+.advanced-disclosure[data-expanded] .disclosure-trigger::after {
+  transform: rotate(90deg);
+}

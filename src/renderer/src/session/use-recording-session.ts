@@ -70,8 +70,7 @@ export const useRecordingSession = (input: {
       await recorder.start({
         videoTrack: video,
         audioTrack: mixer.mixedTrack(),
-        fps: settings.fps,
-        quality: settings.quality
+        settings
       })
       accumulated.current = 0
       startedAt.current = performance.now()

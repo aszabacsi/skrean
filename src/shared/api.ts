@@ -9,12 +9,28 @@ export interface CaptureSource {
   thumbnailDataUrl: string
 }
 
-export type QualityPreset = 'balanced' | 'high' | 'very-high'
+export type QualityPreset = 'balanced' | 'high' | 'very-high' | 'custom'
+export type FrameRate = 24 | 30 | 60
+export type ContainerFormat = 'auto' | 'mp4' | 'webm' | 'mkv'
+export type VideoCodecSetting = 'auto' | 'avc' | 'hevc' | 'vp9' | 'av1' | 'vp8'
+export type AudioCodecSetting = 'auto' | 'aac' | 'opus'
+export type ResolutionSetting = 'native' | '2160' | '1440' | '1080' | '720'
+export type KeyFrameInterval = 1 | 2 | 5
+export type EncoderPreference = 'no-preference' | 'prefer-hardware' | 'prefer-software'
+export type AudioBitrate = 96 | 128 | 160 | 192 | 256
 
 export interface AppSettings {
   outputDir: string
-  fps: 30 | 60
+  fps: FrameRate
   quality: QualityPreset
+  videoBitrateMbps: number
+  container: ContainerFormat
+  videoCodec: VideoCodecSetting
+  audioCodec: AudioCodecSetting
+  audioBitrate: AudioBitrate
+  resolution: ResolutionSetting
+  keyFrameInterval: KeyFrameInterval
+  hardwareAcceleration: EncoderPreference
   micDeviceId: string
   desktopEnabled: boolean
   micEnabled: boolean

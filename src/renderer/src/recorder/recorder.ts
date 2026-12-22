@@ -1,6 +1,7 @@
 import {
   MediaStreamAudioTrackSource,
   MediaStreamVideoTrackSource,
+  MkvOutputFormat,
   Mp4OutputFormat,
   Output,
   Quality,
@@ -10,7 +11,7 @@ import {
 } from 'mediabunny'
 import { evenSize } from '../../../shared/codecs'
 import { transition, type RecorderState } from '../../../shared/recorder-state'
-import type { QualityPreset } from '../../../shared/api'
+import type { AppSettings } from '../../../shared/api'
 import { t } from '../../../shared/i18n'
 import { selectProfile } from './codecs'
 
@@ -42,15 +43,14 @@ export class ScreenRecorder {
   async start(options: {
     videoTrack: MediaStreamTrack
     audioTrack: MediaStreamTrack | null
-    fps: 30 | 60
-    quality: QualityPreset
+    settings: AppSettings
   }): Promise<void> {
     this.state = transition(this.state, 'start')
     try {
-      const settings = options.videoTrack.getSettings()
-      const width = evenSize(settings.width ?? 1280)
-      const height = evenSize(settings.height ?? 720)
-      const profile = await selectProfile(options.quality, width, height, options.fps)
+      const trackSettings = options.videoTrack.getSettings()
+      const width = evenSize(trackSettings.width ?? 1280)
+      const height = evenSize(trackSettings.height ?? 720)
+      const profile = await selectProfile(options.settings, width, height)
       const handle = await window.recorder.beginRecording(profile.extension)
       this.sessionId = handle.id
 
@@ -58,7 +58,12 @@ export class ScreenRecorder {
         write: (chunk) => window.recorder.writeChunk(handle.id, chunk.position, chunk.data)
       })
 
-      const format = profile.container === 'mp4' ? new Mp4OutputFormat({ fastStart: false }) : new WebMOutputFormat()
+      const format =
+        profile.container === 'mp4'
+          ? new Mp4OutputFormat({ fastStart: false })
+          : profile.container === 'mkv'
+            ? new MkvOutputFormat()
+            : new WebMOutputFormat()
 
       const output = new Output({
         format,
@@ -70,15 +75,16 @@ export class ScreenRecorder {
         {
           codec: profile.videoCodec,
           quality: new Quality({ bitrate: profile.videoBitrate }),
-          keyFrameInterval: 2,
+          keyFrameInterval: profile.keyFrameInterval,
           latencyMode: 'realtime',
+          hardwareAcceleration: profile.hardwareAcceleration,
           sizeChangeBehavior: 'contain',
-          transform: { width, height }
+          transform: { width: profile.width, height: profile.height }
         },
-        { frameRate: options.fps }
+        { frameRate: options.settings.fps }
       )
 
-      output.addVideoTrack(videoSource, { frameRate: options.fps })
+      output.addVideoTrack(videoSource, { frameRate: options.settings.fps })
       this.videoSource = videoSource
 
       if (options.audioTrack) {
