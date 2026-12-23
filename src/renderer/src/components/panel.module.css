@@ -1,0 +1,107 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.section h2,
+.footer {
+  padding-inline: 16px;
+}
+
+.section h2 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--group-bg);
+}
+
+.group > * {
+  padding: 10px 16px;
+}
+
+.group > * + * {
+  border-top: 1px solid var(--border);
+}
+
+.row,
+.value {
+  display: flex;
+  align-items: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.row {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding: 11px 16px;
+}
+
+.value {
+  display: inline-flex;
+  min-width: 140px;
+  padding: 0;
+  opacity: 0.78;
+}
+
+.row::after,
+.value::after {
+  content: '›';
+  margin-left: 8px;
+  opacity: 0.45;
+}
+
+.row[data-hovered] {
+  background: var(--row-hover);
+}
+
+.row[data-disabled],
+.value[data-disabled] {
+  opacity: var(--disabled-opacity);
+  cursor: default;
+}
+
+.row[data-focus-visible],
+.value[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: calc(var(--focus-offset) * -1);
+}
+
+.group :global(.react-aria-SwitchButton) {
+  width: 100%;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  padding: 0;
+}
+
+.levelGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hint,
+.footer {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.savedPath {
+  overflow-wrap: anywhere;
+}

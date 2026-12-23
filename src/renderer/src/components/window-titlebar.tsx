@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button } from 'react-aria-components'
 import { useTranslation } from 'react-i18next'
+import styles from './titlebar.module.css'
 
 const ControlIcon = ({ name }: { name: 'minimize' | 'maximize' | 'restore' | 'close' }) => {
   if (name === 'minimize') {
@@ -52,16 +53,16 @@ export const WindowTitlebar = ({ platform }: { platform: 'linux' | 'win32' | 'da
 
   return (
     <header
-      className="titlebar"
+      className={styles.titlebar}
       onDoubleClick={(event) => {
-        if (event.target instanceof Element && event.target.closest('.window-controls')) return
+        if (event.target instanceof Element && event.target.closest(`.${styles.controls}`)) return
         void window.recorder.toggleMaximizeWindow().then(setMaximized)
       }}
     >
-      <p className="titlebar-title">{t('appName')}</p>
-      <div className="window-controls">
+      <p className={styles.title}>{t('appName')}</p>
+      <div className={styles.controls}>
         <Button
-          className="react-aria-Button window-control"
+          className={styles.control}
           aria-label={t('minimize')}
           onPress={() => {
             void window.recorder.minimizeWindow()
@@ -70,7 +71,7 @@ export const WindowTitlebar = ({ platform }: { platform: 'linux' | 'win32' | 'da
           <ControlIcon name="minimize" />
         </Button>
         <Button
-          className="react-aria-Button window-control"
+          className={styles.control}
           aria-label={maximized ? t('restore') : t('maximize')}
           onPress={() => {
             void window.recorder.toggleMaximizeWindow().then(setMaximized)
@@ -79,7 +80,7 @@ export const WindowTitlebar = ({ platform }: { platform: 'linux' | 'win32' | 'da
           <ControlIcon name={maximized ? 'restore' : 'maximize'} />
         </Button>
         <Button
-          className="react-aria-Button window-control close"
+          className={styles.control}
           aria-label={t('closeWindow')}
           onPress={() => {
             void window.recorder.closeWindow()

@@ -1,4 +1,5 @@
 import { Label, Slider, SliderThumb, SliderTrack } from 'react-aria-components'
+import styles from './volume-slider.module.css'
 
 interface VolumeSliderProps {
   label: string
@@ -10,7 +11,7 @@ interface VolumeSliderProps {
 export const VolumeSlider = ({ label, value, disabled, onChange }: VolumeSliderProps) => {
   return (
     <Slider<number>
-      className="react-aria-Slider volume"
+      className={styles.slider}
       minValue={0}
       maxValue={2}
       step={0.01}

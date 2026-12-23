@@ -1,0 +1,16 @@
+.heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 16px;
+}
+
+.disclosure[data-expanded] .trigger::after {
+  transform: rotate(90deg);
+}

@@ -2,8 +2,10 @@ import { SwitchButton, SwitchField } from 'react-aria-components'
 import { useTranslation } from 'react-i18next'
 import type { AppInfo, AppSettings } from '../../../shared/api'
 import type { AudioMixer } from '../recorder/audio-mixer'
+import { classNames } from '../class-names'
 import { LevelMeter } from './level-meter'
 import { VolumeSlider } from './volume-slider'
+import panelStyles from './panel.module.css'
 
 interface DesktopAudioPanelProps {
   settings: AppSettings
@@ -19,9 +21,9 @@ export const DesktopAudioPanel = (props: DesktopAudioPanelProps) => {
   const { settings, info, mixer } = props
 
   return (
-    <section className="panel-section">
+    <section className={panelStyles.section}>
       <h2>{t('desktopAudio')}</h2>
-      <div className="panel-group">
+      <div className={panelStyles.group}>
         <SwitchField
           isSelected={settings.desktopEnabled}
           isDisabled={props.recording || info.desktopAudio !== 'loopback'}
@@ -35,7 +37,7 @@ export const DesktopAudioPanel = (props: DesktopAudioPanelProps) => {
             {t('desktopAudio')}
           </SwitchButton>
         </SwitchField>
-        <div className="level-group">
+        <div className={panelStyles.levelGroup}>
           <VolumeSlider
             label={t('desktopVolume')}
             value={settings.desktopVolume}
@@ -48,7 +50,9 @@ export const DesktopAudioPanel = (props: DesktopAudioPanelProps) => {
           <LevelMeter label={t('desktopAudioLevel')} value={props.level} />
         </div>
       </div>
-      {info.desktopAudio !== 'loopback' && <p className="hint panel-footer">{t('desktopAudioUnsupported')}</p>}
+      {info.desktopAudio !== 'loopback' && (
+        <p className={classNames(panelStyles.hint, panelStyles.footer)}>{t('desktopAudioUnsupported')}</p>
+      )}
     </section>
   )
 }

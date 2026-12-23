@@ -1,6 +1,9 @@
 import { Button } from 'react-aria-components'
 import { useTranslation } from 'react-i18next'
 import type { CaptureSource } from '../../../shared/api'
+import { classNames } from '../class-names'
+import emptyStyles from './preview-empty.module.css'
+import sourceStyles from './source.module.css'
 
 interface PreviewEmptyProps {
   usesSystemPicker: boolean
@@ -14,8 +17,8 @@ interface PreviewEmptyProps {
 export const PreviewEmpty = (props: PreviewEmptyProps) => {
   const { t } = useTranslation()
   return (
-    <div className="preview-empty">
-      <p className="preview-empty-title">{t('chooseWhatToRecord')}</p>
+    <div className={emptyStyles.empty}>
+      <p className={emptyStyles.title}>{t('chooseWhatToRecord')}</p>
       <p>{t('previewHint')}</p>
       {props.usesSystemPicker ? (
         <Button
@@ -28,13 +31,15 @@ export const PreviewEmpty = (props: PreviewEmptyProps) => {
           {t('chooseScreenOrWindow')}
         </Button>
       ) : (
-        <div className="preview-empty-sources">
+        <div className={emptyStyles.sources}>
           {props.sources.map((source) => (
             <Button
               key={source.id}
-              className={
-                source.id === props.selectedId ? 'react-aria-Button source selected' : 'react-aria-Button source'
-              }
+              className={classNames(
+                'react-aria-Button',
+                sourceStyles.source,
+                source.id === props.selectedId && sourceStyles.selected
+              )}
               isDisabled={props.busy}
               onPress={() => {
                 props.onChoose(source.id)

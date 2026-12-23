@@ -10,9 +10,11 @@ import { RecentPanel } from './components/recent-panel'
 import { SourcePanel } from './components/source-panel'
 import { Stage } from './components/stage'
 import { WindowTitlebar } from './components/window-titlebar'
+import { classNames } from './class-names'
 import { setLocale, t as translate } from '../../shared/i18n'
 import { usePreviewCapture } from './session/use-preview-capture'
 import { useRecordingSession } from './session/use-recording-session'
+import styles from './app.module.css'
 
 const platformName = (platform: string | undefined): 'linux' | 'win32' | 'darwin' => {
   if (platform === 'win32' || platform === 'darwin') return platform
@@ -46,6 +48,7 @@ export const App = () => {
 
   const platform = platformName(preview.info?.platform)
   const locale = preview.info?.locale ?? i18n.language
+  const shellClass = classNames(styles.shell, platform === 'linux' && styles.withTitlebar)
 
   useEffect(() => {
     document.documentElement.dataset.platform = platform
@@ -60,7 +63,7 @@ export const App = () => {
   if (!preview.settings || !preview.info) {
     return (
       <I18nProvider locale={locale}>
-        <main className="shell" data-platform={platform}>
+        <main className={shellClass} data-platform={platform}>
           <WindowTitlebar platform={platform} />
           {t('loading')}
         </main>
@@ -70,9 +73,10 @@ export const App = () => {
 
   return (
     <I18nProvider locale={locale}>
-      <main className="shell" data-platform={platform}>
+      <main className={shellClass} data-platform={platform}>
         <WindowTitlebar platform={platform} />
         <Stage
+          belowTitlebar={platform === 'linux'}
           previewRef={preview.previewRef}
           sourceLabel={sourceLabel}
           previewReady={preview.previewReady}
@@ -99,10 +103,10 @@ export const App = () => {
           }}
         />
 
-        <aside className="panel">
+        <aside className={styles.panel}>
           {preview.warning && (
-            <div className="panel-status">
-              <p className="warning">{preview.warning}</p>
+            <div className={styles.status}>
+              <p className={styles.warning}>{preview.warning}</p>
             </div>
           )}
           <SourcePanel

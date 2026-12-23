@@ -1,4 +1,6 @@
 import { Button, Label, ListBox, ListBoxItem, Popover, Select, SelectValue } from 'react-aria-components'
+import fieldStyles from './field-select.module.css'
+import panelStyles from './panel.module.css'
 
 interface FieldSelectProps {
   label: string
@@ -11,7 +13,7 @@ interface FieldSelectProps {
 export const FieldSelect = ({ label, value, disabled, options, onChange }: FieldSelectProps) => {
   return (
     <Select
-      className="react-aria-Select field"
+      className={fieldStyles.field}
       value={value}
       isDisabled={disabled}
       onChange={(key) => {
@@ -19,7 +21,7 @@ export const FieldSelect = ({ label, value, disabled, options, onChange }: Field
       }}
     >
       <Label>{label}</Label>
-      <Button>
+      <Button className={panelStyles.value}>
         <SelectValue />
       </Button>
       <Popover>

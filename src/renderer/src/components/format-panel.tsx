@@ -9,6 +9,7 @@ import {
   parseVideoCodecSetting
 } from '../session/quality'
 import { FieldSelect } from './field-select'
+import panelStyles from './panel.module.css'
 
 interface FormatPanelProps {
   settings: AppSettings
@@ -19,9 +20,9 @@ interface FormatPanelProps {
 export const FormatPanel = (props: FormatPanelProps) => {
   const { t } = useTranslation()
   return (
-    <section className="panel-section">
+    <section className={panelStyles.section}>
       <h2>{t('format')}</h2>
-      <div className="panel-group">
+      <div className={panelStyles.group}>
         <FieldSelect
           label={t('container')}
           value={props.settings.container}

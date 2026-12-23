@@ -1,4 +1,4 @@
-.preview-empty {
+.empty {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -11,18 +11,19 @@
   text-align: center;
 }
 
-.preview-empty-title {
+.title {
   margin: 0;
   font-size: 20px;
   font-weight: 600;
+  color: var(--fg);
 }
 
-.preview-empty p {
+.empty p {
   margin: 0;
   max-width: 36ch;
 }
 
-.preview-empty-sources {
+.sources {
   display: grid;
   gap: 8px;
   width: min(420px, 100%);

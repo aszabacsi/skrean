@@ -1,0 +1,118 @@
+.react-aria-Button {
+  background: var(--control-bg);
+  color: var(--control-fg);
+  border: var(--control-border);
+  border-radius: var(--button-radius);
+  padding: var(--button-padding);
+  font: inherit;
+  font-size: var(--button-font-size);
+  cursor: pointer;
+}
+
+.react-aria-Button[data-hovered] {
+  background: var(--control-hover);
+}
+
+.react-aria-Button[data-pressed] {
+  background: var(--control-pressed);
+}
+
+.react-aria-Button[data-disabled] {
+  opacity: var(--disabled-opacity);
+  cursor: default;
+}
+
+.react-aria-Button[data-focus-visible] {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.react-aria-Popover {
+  width: 220px;
+  background: var(--popover-bg);
+  border: 1px solid var(--popover-border);
+  border-radius: var(--popover-radius);
+}
+
+.react-aria-ListBox {
+  outline: none;
+  max-height: 240px;
+  overflow: auto;
+  background: var(--popover-bg);
+  border: 1px solid var(--popover-border);
+  border-radius: var(--popover-radius);
+}
+
+.react-aria-ListBoxItem {
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.react-aria-ListBoxItem[data-selected] {
+  background: var(--accent-fill);
+  border-color: var(--selected-border);
+}
+
+.react-aria-SliderTrack {
+  position: relative;
+  height: 24px;
+}
+
+.react-aria-SliderTrack::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--slider-track);
+}
+
+.react-aria-SliderThumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  top: 12px;
+  background: var(--slider-thumb);
+}
+
+.react-aria-SwitchField {
+  display: block;
+}
+
+.react-aria-SwitchButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.react-aria-SwitchButton .indicator {
+  flex: none;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  border-radius: 999px;
+  background: var(--switch-track);
+  position: relative;
+}
+
+.react-aria-SwitchButton .indicator::before {
+  content: '';
+  position: absolute;
+  top: var(--switch-knob-inset);
+  left: var(--switch-knob-inset);
+  width: var(--switch-knob-size);
+  height: var(--switch-knob-size);
+  border-radius: 50%;
+  background: var(--switch-knob);
+}
+
+.react-aria-SwitchButton[data-selected] .indicator {
+  background: var(--switch-on);
+}
+
+.react-aria-SwitchButton[data-selected] .indicator::before {
+  transform: translateX(var(--switch-knob-travel));
+  background: var(--switch-knob-on);
+}

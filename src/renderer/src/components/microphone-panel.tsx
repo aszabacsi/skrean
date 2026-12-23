@@ -2,9 +2,11 @@ import { SwitchButton, SwitchField } from 'react-aria-components'
 import { useTranslation } from 'react-i18next'
 import type { AppSettings } from '../../../shared/api'
 import type { AudioMixer } from '../recorder/audio-mixer'
+import { classNames } from '../class-names'
 import { FieldSelect } from './field-select'
 import { LevelMeter } from './level-meter'
 import { VolumeSlider } from './volume-slider'
+import panelStyles from './panel.module.css'
 
 interface MicrophonePanelProps {
   settings: AppSettings
@@ -29,9 +31,9 @@ export const MicrophonePanel = (props: MicrophonePanelProps) => {
   ]
 
   return (
-    <section className="panel-section">
+    <section className={panelStyles.section}>
       <h2>{t('microphone')}</h2>
-      <div className="panel-group">
+      <div className={panelStyles.group}>
         <SwitchField
           isSelected={settings.micEnabled}
           isDisabled={props.recording}
@@ -54,7 +56,7 @@ export const MicrophonePanel = (props: MicrophonePanelProps) => {
             void props.persist({ micDeviceId: value === 'default' ? '' : value })
           }}
         />
-        <div className="level-group">
+        <div className={panelStyles.levelGroup}>
           <VolumeSlider
             label={t('microphoneVolume')}
             value={settings.micVolume}
@@ -79,7 +81,7 @@ export const MicrophonePanel = (props: MicrophonePanelProps) => {
           </SwitchButton>
         </SwitchField>
       </div>
-      <p className="hint panel-footer">{t('echoCancellationHint')}</p>
+      <p className={classNames(panelStyles.hint, panelStyles.footer)}>{t('echoCancellationHint')}</p>
     </section>
   )
 }

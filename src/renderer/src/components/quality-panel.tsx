@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import type { AppSettings } from '../../../shared/api'
 import { parseFps, parseQuality } from '../session/quality'
 import { FieldSelect } from './field-select'
+import panelStyles from './panel.module.css'
 
 interface QualityPanelProps {
   settings: AppSettings
@@ -18,9 +19,9 @@ export const QualityPanel = (props: QualityPanelProps) => {
     : [...bitrateOptions, props.settings.videoBitrateMbps].sort((left, right) => left - right)
 
   return (
-    <section className="panel-section">
+    <section className={panelStyles.section}>
       <h2>{t('video')}</h2>
-      <div className="panel-group">
+      <div className={panelStyles.group}>
         <FieldSelect
           label={t('frameRate')}
           value={String(props.settings.fps)}

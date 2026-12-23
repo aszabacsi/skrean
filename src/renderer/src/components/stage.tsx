@@ -2,10 +2,13 @@ import type { RefObject } from 'react'
 import { Button } from 'react-aria-components'
 import { useTranslation } from 'react-i18next'
 import type { CaptureSource } from '../../../shared/api'
+import { classNames } from '../class-names'
 import { formatElapsed } from '../format-elapsed'
 import { PreviewEmpty } from './preview-empty'
+import styles from './stage.module.css'
 
 interface StageProps {
+  belowTitlebar: boolean
   previewRef: RefObject<HTMLVideoElement | null>
   sourceLabel: string
   previewReady: boolean
@@ -25,6 +28,7 @@ interface StageProps {
 }
 
 export const Stage = ({
+  belowTitlebar,
   previewRef,
   sourceLabel,
   previewReady,
@@ -44,18 +48,18 @@ export const Stage = ({
 }: StageProps) => {
   const { t } = useTranslation()
   return (
-    <section className="stage">
-      <header className="topbar">
+    <section className={classNames(styles.stage, belowTitlebar && styles.belowTitlebar)}>
+      <header className={styles.topbar}>
         <div>
-          <p className="eyebrow">{t('appName')}</p>
+          <p className={styles.eyebrow}>{t('appName')}</p>
           <h1>{sourceLabel}</h1>
         </div>
-        <div className={`badge ${recording ? 'live' : ''}`}>
+        <div className={classNames(styles.badge, recording && styles.live)}>
           {recording ? (paused ? t('paused') : t('recording')) : t('ready')}
         </div>
       </header>
 
-      <div className="preview">
+      <div className={styles.preview}>
         <video ref={previewRef} muted playsInline />
         {!previewReady && (
           <PreviewEmpty
@@ -69,11 +73,15 @@ export const Stage = ({
         )}
       </div>
 
-      <footer className="transport">
-        <div className="clock">{formatElapsed(elapsed)}</div>
-        <div className="buttons">
+      <footer className={styles.transport}>
+        <div className={styles.clock}>{formatElapsed(elapsed)}</div>
+        <div className={styles.buttons}>
           {!recording ? (
-            <Button className="react-aria-Button record" isDisabled={!previewReady || busy} onPress={onStart}>
+            <Button
+              className={classNames('react-aria-Button', styles.record)}
+              isDisabled={!previewReady || busy}
+              onPress={onStart}
+            >
               {t('startRecording')}
             </Button>
           ) : (
@@ -81,13 +89,13 @@ export const Stage = ({
               <Button isDisabled={busy} onPress={onTogglePause}>
                 {paused ? t('resume') : t('pause')}
               </Button>
-              <Button className="react-aria-Button stop" isDisabled={busy} onPress={onStop}>
+              <Button className={classNames('react-aria-Button', styles.stop)} isDisabled={busy} onPress={onStop}>
                 {t('stop')}
               </Button>
             </>
           )}
         </div>
-        <p className="status">{status}</p>
+        <p className={styles.status}>{status}</p>
       </footer>
     </section>
   )
