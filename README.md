@@ -1,4 +1,4 @@
-# Screen Recorder
+# Skrean
 
 Record a display or an application window, with desktop audio and microphone mixed into the same file.
 
